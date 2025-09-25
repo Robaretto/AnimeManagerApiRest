@@ -1,0 +1,54 @@
+﻿@page "/login"
+@inject NavigationManager Navigation
+@inject AuthService AuthService
+
+<h3 class="text-center mt-4 mb-4">🔑 Iniciar sesión</h3>
+
+<div class="container mt-4" style="max-width:400px;">
+    <EditForm Model="@loginData" OnValidSubmit="IniciarSesion">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label>Email</label>
+            <InputText class="form-control" @bind-Value="loginData.Email" />
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+            <label>Password</label>
+            <InputText class="form-control" @bind-Value="loginData.Password" type="password" />
+        </div>
+
+        <button class="btn btn-primary w-100" type="submit">Ingresar</button>
+    </EditForm>
+</div>
+
+@code {
+    private LoginModel loginData = new();
+
+    private async Task IniciarSesion()
+    {
+        if (await AuthService.LoginAsync(loginData.Email, loginData.Password))
+        {
+            var user = AuthService.ObtenerUsuarioLogueado();
+
+            if (user != null)
+            {
+                // 🔹 Tanto Admin como Usuario común van a la lista de animes
+                Navigation.NavigateTo("/animelist");
+            }
+        }
+        else
+        {
+            Console.WriteLine("❌ Credenciales inválidas");
+        }
+    }
+
+    public class LoginModel
+    {
+        public string Email { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
+    }
+}

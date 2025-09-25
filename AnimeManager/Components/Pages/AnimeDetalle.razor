@@ -1,0 +1,50 @@
+﻿@page "/anime/{id:int}"
+@using AnimeManager.Models
+@using AnimeManager.Services
+@inject AnimeService AnimeService
+@inject NavigationManager Navigation
+
+<h3 class="text-center mt-4 mb-4">📺 Detalle del Anime</h3>
+
+@if (anime is null)
+{
+    <div class="alert alert-info text-center">Cargando anime...</div>
+}
+else
+{
+    <div class="container p-4">
+        <div class="row">
+            <div class="col-md-4 text-center">
+                <img src="@(string.IsNullOrEmpty(anime.Imagen) ? "images/animes/default.png" : anime.Imagen)"
+                     alt="@anime.Titulo"
+                     class="img-fluid rounded shadow"
+                     style="max-height:400px; object-fit:cover;"
+                     onerror="this.onerror=null;this.src='images/animes/default.png';" />
+            </div>
+            <div class="col-md-8">
+                <h2>@anime.Titulo</h2>
+                <p><strong>Estudio:</strong> @anime.StudioNombre</p>
+                <p><strong>Géneros:</strong> @string.Join(", ", anime.Genres ?? new List<string>())</p>
+                <p><strong>ID:</strong> @anime.Id</p>
+
+                <button class="btn btn-secondary" @onclick="Volver">⬅ Volver a la lista</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public int id { get; set; }   // El {id:int} de la URL
+
+    private AnimeDto? anime;
+
+    protected override async Task OnInitializedAsync()
+    {
+        anime = await AnimeService.GetByIdAsync(id);
+    }
+
+    private void Volver()
+    {
+        Navigation.NavigateTo("/");
+    }
+}

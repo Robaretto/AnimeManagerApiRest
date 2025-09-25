@@ -1,0 +1,52 @@
+# ----------------------------------------
+# 🔧 Carpetas de compilación
+bin/
+obj/
+[Bb]uild/
+[Ll]og/
+[Tt]emp/
+
+# 🔧 Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vspscc
+*.cache
+
+# 🔧 Paquetes NuGet (se restauran con restore)
+*.nupkg
+*.snupkg
+*.nuspec
+*.psmdcp
+packages/
+*.PackageReference.props
+
+# 🔧 Archivos de build y debug
+*.exe
+*.dll
+*.pdb
+*.log
+*.cachefile
+
+# 🔧 Configuración local de VS
+*.launchSettings.json
+
+# 🔄 Archivos temporales
+*.tmp
+*.db
+*.db-wal
+*.db-shm
+
+# 🧪 Archivos ocultos del sistema
+.DS_Store
+Thumbs.db
+
+# 🔧 Publicaciones
+publish/
+out/
+
+# 🧪 Configuración Rider / JetBrains (por si lo usás)
+.idea/
+*.iml
